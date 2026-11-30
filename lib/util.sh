@@ -198,6 +198,10 @@ get_branch(){
 set_branch(){
     if [[ $1 =~ "rootfs" ]]; then
         info "Setting mirrorlist branch: %s" "$2"
+        if [[ ! -f "$1/etc/pacman.d/mirrorlist" ]]; then
+            mkdir -p "$1/etc/pacman.d"
+            echo "Server = https://repo.manjaro.org/stable/\$repo/os/\$arch" > "$1/etc/pacman.d/mirrorlist"
+        fi
         sed -e "s|/stable|/$2|g" -i "$1/etc/pacman.d/mirrorlist"
     fi
 }

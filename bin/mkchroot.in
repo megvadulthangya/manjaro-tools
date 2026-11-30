@@ -90,6 +90,10 @@ if is_btrfs "$working_dir"; then
 fi
 
 # Workaround when creating a chroot in a branch different of the host
+# Allow pacman-mirrors hooks to run inside build chroots so the mirrorlist
+# is generated for the target arch/branch instead of being skipped.
+export FORCE_CHROOT=1
+
 if [[ -n $pac_conf ]] && [[ -n $mirrors_conf ]] && [[ -n ${build_mirror} ]]; then
     url=${build_mirror}'/$repo/$arch'
     [[ ${build_mirror} = *ftp*repo.manjaro.org* ]] && show_mirror=repo.manjaro.org'/$repo/$arch' || show_mirror=$url
